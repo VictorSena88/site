@@ -1,0 +1,751 @@
+ML
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Você ❤️</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Lato:wght@300;400&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --deep: #1a0510;
+      --rose: #c9607a;
+      --blush: #e8a0b0;
+      --champagne: #f2d4b0;
+      --cream: #fdf6f0;
+      --gold: #d4a853;
+      --white: #ffffff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--deep);
+      color: var(--cream);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── PÉTALAS ── */
+    #petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      width: 18px;
+      height: 22px;
+      background: var(--rose);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.55;
+      animation: fall linear infinite;
+      filter: blur(0.5px);
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg) translateX(0);
+        opacity: 0.6;
+      }
+
+      80% {
+        opacity: 0.4;
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(540deg) translateX(60px);
+        opacity: 0;
+      }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: radial-gradient(ellipse at 50% 30%, #3d0c22 0%, var(--deep) 70%);
+    }
+
+    .heart-icon {
+      font-size: 3.5rem;
+      animation: pulse 2s ease-in-out infinite;
+      display: block;
+      margin-bottom: 1.2rem;
+      filter: drop-shadow(0 0 18px #c9607a88);
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.12);
+      }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--blush);
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--champagne);
+      margin-top: 1rem;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    .hero-date {
+      margin-top: 1.8rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0.5;
+      animation: bounce 2.5s ease-in-out infinite;
+    }
+
+    .scroll-hint span {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(6px);
+      }
+    }
+
+    /* ── SEÇÃO CARTA ── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-carta {
+      background: linear-gradient(180deg, var(--deep) 0%, #2b0b1a 100%);
+      padding: 6rem 1.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .carta-box {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 168, 83, 0.25);
+      border-radius: 2px;
+      padding: 3.5rem 3rem;
+      position: relative;
+    }
+
+    .carta-box::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 9rem;
+      line-height: 1;
+      color: var(--rose);
+      opacity: 0.18;
+      position: absolute;
+      top: -1.5rem;
+      left: 1.5rem;
+      pointer-events: none;
+    }
+
+    .carta-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+    }
+
+    .carta-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.18rem;
+      line-height: 1.95;
+      color: var(--champagne);
+    }
+
+    .carta-text p+p {
+      margin-top: 1.2em;
+    }
+
+    .carta-assinatura {
+      margin-top: 2.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--blush);
+      text-align: right;
+    }
+
+    /* ── CARROSSEL ── */
+    .section-fotos {
+      padding: 5rem 1.5rem;
+      background: #200a14;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title em {
+      color: var(--blush);
+      font-style: italic;
+    }
+
+    .section-line {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1rem auto 3rem;
+    }
+
+    .carousel-wrap {
+      position: relative;
+      overflow: hidden;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .slide {
+      min-width: 100%;
+      padding: 0 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 3/4;
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(212, 168, 83, 0.3);
+      background: #3a0c22;
+    }
+
+    .slide-inner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: rgba(242, 212, 176, 0.35);
+    }
+
+    .slide-placeholder svg {
+      opacity: 0.3;
+    }
+
+    .slide-placeholder span {
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .slide-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(0deg, rgba(26, 5, 16, 0.85) 0%, transparent 100%);
+      padding: 1.5rem 1.2rem 1rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--champagne);
+      text-align: center;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(201, 96, 122, 0.2);
+      border: 1px solid rgba(201, 96, 122, 0.4);
+      color: var(--blush);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      backdrop-filter: blur(4px);
+      z-index: 2;
+    }
+
+    .carousel-btn:hover {
+      background: rgba(201, 96, 122, 0.45);
+    }
+
+    .carousel-btn.prev {
+      left: 0.25rem;
+    }
+
+    .carousel-btn.next {
+      right: 0.25rem;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(201, 96, 122, 0.35);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .dot.active {
+      background: var(--rose);
+      transform: scale(1.3);
+    }
+
+    /* ── MOMENTOS (textos) ── */
+    .section-momentos {
+      padding: 5rem 1.5rem;
+      background: linear-gradient(180deg, #200a14 0%, var(--deep) 100%);
+    }
+
+    .momentos-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .momento-card {
+      border: 1px solid rgba(212, 168, 83, 0.2);
+      padding: 2rem 1.6rem;
+      position: relative;
+      background: rgba(255, 255, 255, 0.025);
+      transition: border-color 0.3s;
+    }
+
+    .momento-card:hover {
+      border-color: rgba(201, 96, 122, 0.5);
+    }
+
+    .momento-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .momento-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+
+    .momento-desc {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: rgba(242, 212, 176, 0.7);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 4rem 1.5rem;
+      background: var(--deep);
+      border-top: 1px solid rgba(212, 168, 83, 0.1);
+    }
+
+    footer .heart {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    footer p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--champagne);
+      opacity: 0.7;
+    }
+
+
+
+    @media (max-width: 600px) {
+      .carta-box {
+        padding: 2.5rem 1.5rem;
+      }
+
+      .carousel-btn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PÉTALAS -->
+  <div id="petals"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="heart-icon">❤️</span>
+    <p class="hero-eyebrow">12 de junho · Dia dos Namorados</p>
+    <h1 class="hero-title">Para <em>você</em>,<br>meu amor</h1>
+    <p class="hero-subtitle">
+      Cada momento ao seu lado é uma lembrança que guardo com carinho para o resto da vida.
+    </p>
+    <p class="hero-date">Com todo meu amor </p>
+
+    <div class="scroll-hint">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <path d="M9 3v12M3 10l6 6 6-6" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+      <span>Role para baixo</span>
+    </div>
+  </section>
+
+  <!-- CARTA -->
+  <section class="section-carta">
+    <div class="carta-box">
+      <p class="carta-label">Uma carta para você</p>
+      <div class="carta-text">
+        <p>
+          Tem coisas que palavras mal conseguem descrever — e o que sinto por você é uma delas.
+          Mas hoje, neste dia tão especial, preciso tentar.
+        </p>
+        <p>
+          Você entrou na minha vida e, sem avisar, virou o meu lugar favorito no mundo.
+          No seu sorriso encontro calma, na sua voz encontro lar.
+        </p>
+        <p>
+          Obrigado por cada risada compartilhada, por cada abraço que durou mais um segundo,
+          por estar do meu lado nos dias fáceis <em>e</em> nos difíceis.
+          Você é a minha escolha — hoje, amanhã e sempre.
+        </p>
+        <p>
+          Te amo mais que o universo das galáxias dos coqueiros e das areais que existe no mar.
+        </p>
+      </div>
+      <p class="carta-assinatura">— Victor ❤</p>
+    </div>
+  </section>
+
+  <!-- CARROSSEL -->
+  <section class="section-fotos">
+    <h2 class="section-title">Nossas <em>memórias</em></h2>
+    <div class="section-line"></div>
+
+    <div class="carousel-wrap">
+      <div class="carousel-track" id="track">
+
+        <!-- SLIDE 1 — troque src pela sua foto -->
+        <div class="slide">
+          <div class="slide-inner">
+            <div class="slide-placeholder">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                <rect x="6" y="10" width="44" height="36" rx="3" stroke="#f2d4b0" stroke-width="1.5" />
+                <circle cx="20" cy="24" r="5" stroke="#f2d4b0" stroke-width="1.5" />
+                <path d="M6 38l12-10 10 9 8-7 14 15" stroke="#f2d4b0" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <span><img src="./fotos/primeirafoto.jpg" alt="Sua foto" /></span>
+            </div>
+            <div class="slide-caption">Primeira foto✨</div>
+          </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide">
+          <div class="slide-inner">
+            <div class="slide-placeholder">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                <rect x="6" y="10" width="44" height="36" rx="3" stroke="#f2d4b0" stroke-width="1.5" />
+                <circle cx="20" cy="24" r="5" stroke="#f2d4b0" stroke-width="1.5" />
+                <path d="M6 38l12-10 10 9 8-7 14 15" stroke="#f2d4b0" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <span><img src="./fotos/jantar.jpg" alt="Sua foto" /></span>
+              <span></span>
+            </div>
+            <div class="slide-caption">Nosso rolê preferido🍕 </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide">
+          <div class="slide-inner">
+            <div class="slide-placeholder">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                <rect x="6" y="10" width="44" height="36" rx="3" stroke="#f2d4b0" stroke-width="1.5" />
+                <circle cx="20" cy="24" r="5" stroke="#f2d4b0" stroke-width="1.5" />
+                <path d="M6 38l12-10 10 9 8-7 14 15" stroke="#f2d4b0" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <span><img src="./fotos/casamento.jpeg" alt="Sua foto" /></span>
+            </div>
+            <div class="slide-caption">Nosso dia especial 🌹</div>
+          </div>
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="slide">
+          <div class="slide-inner">
+            <div class="slide-placeholder">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                <rect x="6" y="10" width="44" height="36" rx="3" stroke="#f2d4b0" stroke-width="1.5" />
+                <circle cx="20" cy="24" r="5" stroke="#f2d4b0" stroke-width="1.5" />
+                <path d="M6 38l12-10 10 9 8-7 14 15" stroke="#f2d4b0" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <span><img src="./fotos/pixar.jpg" alt="Sua foto" /></span>
+            </div>
+            <div class="slide-caption">Felicidade de estar com você 💫</div>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="carousel-btn prev" id="prev" aria-label="Anterior">‹</button>
+      <button class="carousel-btn next" id="next" aria-label="Próximo">›</button>
+    </div>
+    <div class="carousel-dots" id="dots"></div>
+  </section>
+
+  <!-- MOMENTOS -->
+  <section class="section-momentos">
+    <h2 class="section-title">O que você <em>significa</em> para mim</h2>
+    <div class="section-line"></div>
+    <div class="momentos-grid">
+      <div class="momento-card">
+        <span class="momento-icon">🌅</span>
+        <h3 class="momento-titulo">Cada manhã</h3>
+        <p class="momento-desc">Acordar sabendo que você existe no mundo já é motivo suficiente para sorrir.</p>
+      </div>
+      <div class="momento-card">
+        <span class="momento-icon">🤝</span>
+        <h3 class="momento-titulo">Minha companheira</h3>
+        <p class="momento-desc">Nos dias difíceis você está lá, na calmaria e na tempestade, de mão dada.</p>
+      </div>
+      <div class="momento-card">
+        <span class="momento-icon">✨</span>
+        <h3 class="momento-titulo">Minha inspiração</h3>
+        <p class="momento-desc">Você me faz querer ser a melhor versão de mim.
+        </p>
+      </div>
+      <div class="momento-card">
+        <span class="momento-icon">🏡</span>
+        <h3 class="momento-titulo">Meu lar</h3>
+        <p class="momento-desc">Lar não é um endereço. É onde eu me sinto inteiro. É você.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="heart">❤️</span>
+    <p>"Amar é encontrar a própria felicidade na felicidade do outro."</p>
+    <p style="margin-top:0.5rem; font-size:0.78rem; opacity:0.45; font-family:'Lato'; letter-spacing:0.1em;">— Gottfried
+      Wilhelm Leibniz</p>
+  </footer>
+
+  <!-- YOUTUBE PLAYER OCULTO -->
+  <div id="yt-player" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;top:0;left:0;"></div>
+
+  <!-- BOTÃO MÚSICA -->
+  <div id="music-label">♫ Canela e Papel — Arrais</div>
+  <button id="music-btn" title="Ativar / pausar música">🎵</button>
+
+  <script>
+    /* ── PÉTALAS ── */
+    const petalContainer = document.getElementById('petals');
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const size = 10 + Math.random() * 14;
+      p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      width: ${size}px; height: ${size * 1.25}px;
+      animation-duration: ${7 + Math.random() * 10}s;
+      animation-delay: ${Math.random() * 12}s;
+      opacity: ${0.3 + Math.random() * 0.4};
+      transform: rotate(${Math.random() * 360}deg);
+      background: hsl(${340 + Math.random() * 30}, 60%, ${55 + Math.random() * 15}%);
+    `;
+      petalContainer.appendChild(p);
+    }
+
+    /* ── CARROSSEL ── */
+    const track = document.getElementById('track');
+    const slides = track.querySelectorAll('.slide');
+    const dotsEl = document.getElementById('dots');
+    let current = 0;
+    const total = slides.length;
+
+    slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => goTo(i));
+      dotsEl.appendChild(d);
+    });
+
+    function goTo(n) {
+      current = (n + total) % total;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dotsEl.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    document.getElementById('prev').addEventListener('click', () => goTo(current - 1));
+    document.getElementById('next').addEventListener('click', () => goTo(current + 1));
+    setInterval(() => goTo(current + 1), 5000);
+
+    /* Touch swipe */
+    let touchX = 0;
+    track.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+    track.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 40) goTo(dx < 0 ? current + 1 : current - 1);
+    });
+
+    /* ── MÚSICA — YouTube IFrame API ── */
+    // ID do vídeo "Canela e Papel - Arrais" no YouTube
+    const YT_VIDEO_ID = '63brW1YoLvY'; // ← SUBSTITUIR pelo ID real do vídeo no YouTube
+    // Para encontrar: busque "Canela e Papel Arrais" no YouTube, copie o código após "v=" da URL
+    // Exemplo: youtube.com/watch?v=XXXXXXXXXXX → use "XXXXXXXXXXX"
+
+    let ytPlayer = null;
+    let ytReady = false;
+    let musicPlaying = false;
+    const btn = document.getElementById('music-btn');
+    const label = document.getElementById('music-label');
+
+    // Carrega a API do YouTube de forma assíncrona
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player('yt-player', {
+        height: '1', width: '1',
+        videoId: YT_VIDEO_ID,
+        playerVars: { autoplay: 0, loop: 1, playlist: YT_VIDEO_ID },
+        events: {
+          onReady: () => { ytReady = true; },
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.ENDED) ytPlayer.playVideo();
+          }
+        }
+      });
+    };
+
+    btn.addEventListener('click', () => {
+      if (!ytReady) { label.textContent = '⏳ Carregando...'; label.classList.add('show'); return; }
+      musicPlaying = !musicPlaying;
+      btn.textContent = musicPlaying ? '🔇' : '🎵';
+      if (musicPlaying) {
+        ytPlayer.playVideo();
+        label.textContent = '♫ Canela e Papel — Arrais';
+        label.classList.add('show');
+        setTimeout(() => label.classList.remove('show'), 3000);
+      } else {
+        ytPlayer.pauseVideo();
+        label.classList.remove('show');
+      }
+    });
+  </script>
+</body>
+
+</html>
